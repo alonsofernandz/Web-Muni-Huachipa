@@ -65,12 +65,13 @@ export default function HomePage() {
       setLocationNote('Tu navegador no admite geolocalización en tiempo real.')
       return
     }
-
     const watchId = navigator.geolocation.watchPosition(
       (pos) => {
-        setUserCoords({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude,
+        const lat = Number(pos.coords.latitude.toFixed(4))
+        const lng = Number(pos.coords.longitude.toFixed(4))
+        setUserCoords((prev) => {
+          if (prev && prev.lat === lat && prev.lng === lng) return prev
+          return { lat, lng }
         })
         setLocationNote('Ubicación en tiempo real activa en el mapa principal.')
       },
@@ -82,12 +83,11 @@ export default function HomePage() {
         }
       },
       {
-        enableHighAccuracy: true,
-        maximumAge: 4000,
+        enableHighAccuracy: false,
+        maximumAge: 10000,
         timeout: 15000,
       },
     )
-
     return () => navigator.geolocation.clearWatch(watchId)
   }, [])
 
@@ -95,16 +95,16 @@ export default function HomePage() {
 
   const mapEmbedSrc = userCoords
     ? `https://maps.google.com/maps?saddr=${userCoords.lat},${userCoords.lng}&daddr=${encodeURIComponent(
-        MUNI_QUERY,
-      )}&t=&z=14&ie=UTF8&iwloc=&output=embed`
+      MUNI_QUERY,
+    )}&t=&z=14&ie=UTF8&iwloc=&output=embed`
     : `https://maps.google.com/maps?q=${encodeURIComponent(
-        MUNI_QUERY,
-      )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+      MUNI_QUERY,
+    )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
 
   const directionsHref = userCoords
     ? `https://www.google.com/maps/dir/?api=1&origin=${userCoords.lat},${userCoords.lng}&destination=${encodeURIComponent(
-        MUNI_QUERY,
-      )}`
+      MUNI_QUERY,
+    )}`
     : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(MUNI_QUERY)}`
 
   return (
@@ -314,16 +314,15 @@ export default function HomePage() {
           {/* Mapa principal del lado izquierdo */}
           <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 overflow-hidden min-h-[320px] sm:min-h-[380px]">
             <iframe
-              key={originParam || 'muni-only'}
+              key="huachipa-main-map"
               title="Ubicación en tiempo real y Municipalidad de Santa María de Huachipa"
               src={mapEmbedSrc}
-              className="w-full h-full min-h-[320px] sm:min-h-[380px] border-0"
-              loading="lazy"
+              className="w-full h-full min-h-80 sm:min-h-95 border-0"
+              loading="eager"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
           </div>
-
           {/* Card lateral de datos de sede y acceso rápido */}
           <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
