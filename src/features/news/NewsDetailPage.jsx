@@ -1,9 +1,11 @@
-export default function NewsDetailPage({ section }) {
+import WorkInProgressSection from '../../components/WorkInProgressSection'
+
+export default function NewsDetailPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900">
-        Atención Vecinal — {section}
-      </h1>
-    </div>
+    <WorkInProgressSection
+      title="Detalle de noticia próximamente"
+      description="Estamos ultimando la publicación completa de las notas informativas de la municipalidad."
+      showEmergencyButton={false}
+    />
   )
 }

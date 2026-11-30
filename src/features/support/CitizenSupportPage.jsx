@@ -9,7 +9,7 @@ import {
   MapPin,
   Plus,
 } from 'lucide-react'
-
+import WorkInProgressSection from '../../components/WorkInProgressSection'
 const STORAGE_KEY = 'smh_incidencias_reportes'
 
 const CATEGORIES = [
@@ -60,27 +60,30 @@ export default function CitizenSupportPage({ section = 'reporta' }) {
       // Ignorar errores de cuota del navegador
     }
   }, [reports])
-
   if (section !== 'reporta') {
-    const titles = {
-      reclamaciones: 'Libro de Reclamaciones',
-      contacto: 'Contacto Municipal',
+    const wipSupport = {
+      reclamaciones: {
+        title: 'Libro de Reclamaciones digital en preparación',
+        description:
+          'Pronto podrás registrar aquí tus reclamos o quejas formales con constancia automática.',
+      },
+      contacto: {
+        title: 'Canales de contacto en actualización',
+        description:
+          'Estamos preparando los horarios y puntos de atención presencial y telefónica de la municipalidad.',
+      },
     }
+    const wip = wipSupport[section] || {
+      title: 'Atención vecinal en construcción',
+      description: 'Estamos trabajando para habilitar este canal de atención muy pronto.',
+    }
+
     return (
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-12 text-left">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-emerald-700 mb-6">
-          <ArrowLeft className="w-4 h-4" />
-          Volver al inicio
-        </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          {titles[section] || 'Atención Vecinal'}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-500 mt-2">
-          Canal oficial de atención ciudadana de la Municipalidad de Santa María de Huachipa.
-        </p>
-      </div>
+      <WorkInProgressSection
+        title={wip.title}
+        description={wip.description}
+        showEmergencyButton={false}
+      />
     )
   }
   const handleChange = (field, value) => {
@@ -200,8 +203,8 @@ export default function CitizenSupportPage({ section = 'reporta' }) {
                     type="button"
                     onClick={() => handleChange('category', cat)}
                     className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors ${active
-                        ? 'bg-emerald-700 text-white border-emerald-700'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                       }`} >
                     {cat}
                   </button>

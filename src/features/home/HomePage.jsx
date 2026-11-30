@@ -77,13 +77,18 @@ export default function HomePage() {
                 Explorar servicios
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <Link
-                to="/emergencias"
-                className="inline-flex items-center gap-2 bg-slate-100 text-slate-900 font-semibold text-sm lg:text-base px-5 lg:px-6 py-3 lg:py-3.5 rounded-xl hover:bg-slate-200/80 transition-colors"
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById('numeros-emergencia')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }}
+                className="inline-flex items-center gap-2 bg-slate-100 text-slate-900 font-semibold text-sm lg:text-base px-5 lg:px-6 py-3 lg:py-3.5 rounded-xl hover:bg-slate-200/80 transition-colors cursor-pointer"
               >
                 <PhoneCall className="w-4 h-4 text-rose-600" />
                 Números de emergencia
-              </Link>
+              </button>
             </div>
           </div>
         </div>
@@ -129,7 +134,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Números de utilidad y emergencia (debajo de Accesos rápidos) */}
-      <section className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-8 lg:py-12">
+      <section id="numeros-emergencia" className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-8 lg:py-12">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6 lg:mb-8">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-rose-600 mb-1">

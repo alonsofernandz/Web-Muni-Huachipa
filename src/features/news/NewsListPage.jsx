@@ -1,9 +1,11 @@
-export default function NewsListPage({ section }) {
+import WorkInProgressSection from '../../components/WorkInProgressSection'
+
+export default function NewsListPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <h1 className="text-2xl font-bold text-slate-900">
-        Atención Vecinal — {section}
-      </h1>
-    </div>
+    <WorkInProgressSection
+      title="Portal de noticias y obras en construcción"
+      description="Estamos preparando las noticias oficiales, campañas vecinales y avances de obras en Santa María de Huachipa. Muy pronto estarán disponibles."
+      showEmergencyButton={false}
+    />
   )
 }

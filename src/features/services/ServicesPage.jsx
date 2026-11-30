@@ -10,6 +10,7 @@ import {
   UserCheck,
 } from 'lucide-react'
 import { useAuthStore } from '../../store/useAuthStore'
+import WorkInProgressSection from '../../components/WorkInProgressSection'
 
 const INITIAL_RECEIPTS = [
   {
@@ -46,6 +47,34 @@ const INITIAL_RECEIPTS = [
   },
 ]
 
+const WIP_SERVICES = {
+  general: {
+    title: 'Directorio de servicios en construcción',
+    description:
+      'Estamos organizando el catálogo completo de servicios y trámites municipales de Santa María de Huachipa. Pronto estará disponible.',
+  },
+  tupa: {
+    title: 'TUPA y procedimientos en actualización',
+    description:
+      'Pronto podrás consultar requisitos, plazos y tasas vigentes del Texto Único de Procedimientos Administrativos en esta sección.',
+  },
+  licencias: {
+    title: 'Licencias y autorizaciones próximamente',
+    description:
+      'Estamos habilitando la guía y orientaciones para licencias de funcionamiento y edificaciones.',
+  },
+  'mesa-de-partes': {
+    title: 'Mesa de Partes Virtual en preparación',
+    description:
+      'Pronto podrás registrar y consultar el estado de tus documentos y expedientes desde este apartado.',
+  },
+  'programas-sociales': {
+    title: 'Programas sociales próximamente',
+    description:
+      'Estamos cargando la información de programas y campañas de apoyo vecinal para las familias de Huachipa.',
+  },
+}
+
 function formatSoles(value) {
   return `S/ ${Number(value).toFixed(2)}`
 }
@@ -78,31 +107,13 @@ export default function ServicesPage({ section = 'general' }) {
   }, [receipts])
 
   if (section !== 'consultas-pagos') {
-    const titles = {
-      general: 'Servicios Municipales',
-      tupa: 'TUPA y Procedimientos',
-      licencias: 'Licencias y Autorizaciones',
-      'mesa-de-partes': 'Mesa de Partes Virtual',
-      'programas-sociales': 'Programas Sociales',
-    }
-
+    const wip = WIP_SERVICES[section] || WIP_SERVICES.general
     return (
-      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-10 lg:py-14 text-left">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-emerald-700 mb-6 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Volver al inicio
-        </Link>
-
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          {titles[section] || 'Servicios Municipales'}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-500 mt-2 max-w-2xl">
-          Información y orientación ciudadana de la Municipalidad de Santa María de Huachipa.
-        </p>
-      </div>
+      <WorkInProgressSection
+        title={wip.title}
+        description={wip.description}
+        showEmergencyButton={false}
+      />
     )
   }
 
@@ -152,7 +163,6 @@ export default function ServicesPage({ section = 'general' }) {
 
   return (
     <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-10 lg:py-14 text-left space-y-8">
-      {/* Encabezado superior */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link
           to="/"
@@ -172,7 +182,6 @@ export default function ServicesPage({ section = 'general' }) {
         </button>
       </div>
 
-      {/* Tarjeta de perfil del vecino autenticado */}
       <div className="bg-white rounded-2xl border border-slate-200/90 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
@@ -203,7 +212,6 @@ export default function ServicesPage({ section = 'general' }) {
         </div>
       </div>
 
-      {/* Constancia de pago si acaba de pagar */}
       {paymentVoucher && (
         <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
@@ -225,7 +233,6 @@ export default function ServicesPage({ section = 'general' }) {
         </div>
       )}
 
-      {/* Estado de cuenta y selección de pagos */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
@@ -233,6 +240,7 @@ export default function ServicesPage({ section = 'general' }) {
               <Receipt className="w-5 h-5 text-emerald-700" />
               <h2 className="text-lg font-bold text-slate-900">Estado de cuenta tributario</h2>
             </div>
+
             <div className="flex items-center gap-1.5">
               {['Todos', 'Pendiente', 'Pagado'].map((tab) => (
                 <button
@@ -242,28 +250,35 @@ export default function ServicesPage({ section = 'general' }) {
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${filter === tab
                       ? 'bg-emerald-700 text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'
-                    }`} >
+                    }`}
+                >
                   {tab}
                 </button>
               ))}
             </div>
           </div>
+
           <div className="divide-y divide-slate-100">
             {visibleReceipts.map((item) => {
               const isPending = item.status === 'Pendiente'
               const isChecked = selectedIds.includes(item.id)
+
               return (
                 <label
                   key={item.id}
-                  className={`py-4 flex items-center justify-between gap-4 ${isPending ? 'cursor-pointer hover:bg-slate-50/70 px-2 rounded-xl' : 'px-2 opacity-80'
-                    }`} >
+                  className={`py-4 flex items-center justify-between gap-4 ${isPending
+                      ? 'cursor-pointer hover:bg-slate-50/70 px-2 rounded-xl'
+                      : 'px-2 opacity-80'
+                    }`}
+                >
                   <div className="flex items-start gap-3.5">
                     <input
                       type="checkbox"
                       disabled={!isPending}
                       checked={isPending && isChecked}
                       onChange={() => toggleSelect(item.id)}
-                      className="mt-1 w-4 h-4 rounded accent-emerald-700 disabled:opacity-40" />
+                      className="mt-1 w-4 h-4 rounded accent-emerald-700 disabled:opacity-40"
+                    />
                     <div>
                       <p className="text-sm font-bold text-slate-900">{item.concept}</p>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -272,6 +287,7 @@ export default function ServicesPage({ section = 'general' }) {
                       </p>
                     </div>
                   </div>
+
                   <div className="text-right shrink-0">
                     <p className="text-sm sm:text-base font-bold text-slate-900">
                       {formatSoles(item.amount)}
@@ -280,7 +296,8 @@ export default function ServicesPage({ section = 'general' }) {
                       className={`inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${isPending
                           ? 'bg-amber-50 text-amber-800 border border-amber-200/70'
                           : 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
-                        }`} >
+                        }`}
+                    >
                       {item.status}
                     </span>
                   </div>
@@ -289,12 +306,13 @@ export default function ServicesPage({ section = 'general' }) {
             })}
           </div>
         </div>
-        {/* Resumen de pago */}
+
         <aside className="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 p-6 space-y-5">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3.5">
             <CreditCard className="w-5 h-5 text-emerald-700" />
             <h2 className="text-base font-bold text-slate-900">Resumen de pago</h2>
           </div>
+
           <div className="space-y-2.5 text-sm">
             <div className="flex items-center justify-between text-slate-600">
               <span>Recibos seleccionados</span>
@@ -311,13 +329,16 @@ export default function ServicesPage({ section = 'general' }) {
               <span className="text-emerald-700">{formatSoles(selectedTotal)}</span>
             </div>
           </div>
+
           <button
             type="button"
             disabled={selectedTotal <= 0}
             onClick={handlePaySelected}
-            className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors">
+            className="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
+          >
             Pagar seleccionados
           </button>
+
           <p className="text-[11px] text-slate-400 leading-relaxed">
             Simulación de pago en línea para pruebas locales. Al conectar tu pasarela o API municipal, este botón enviará la orden de cobro al backend.
           </p>

@@ -1,9 +1,21 @@
 export const EMERGENCY_CONTACTS = [
   {
     id: 'serenazgo',
-    label: 'Serenazgo Huachipa',
-    phone: '01 332 2222',
-    telHref: 'tel:+51 999999999',
+    label: 'Central de Monitoreo',
+    phone: '906609461',
+    telHref: 'tel:+51 906609461',
+  },
+  {
+    id: 'central-municipal',
+    label: 'Central Telefónica Municipal',
+    phone: '(01) 371-0615',
+    telHref: 'tel:+01 371-0615',
+  },
+  {
+    id: 'comisaria-huachipa',
+    label: 'Comisaría de Huachipa',
+    phone: '(01) 371-1960',
+    telHref: 'tel:+01 371-1960',
   },
   {
     id: 'pnp',
