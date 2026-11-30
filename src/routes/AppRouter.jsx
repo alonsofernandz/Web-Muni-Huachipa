@@ -11,6 +11,7 @@ import InstitutionPage from '../features/institution/InstitutionPage'
 import LoginPage from '../features/auth/LoginPage'
 import RegisterPage from '../features/auth/RegisterPage'
 import OtherProceduresPage from '../features/services/OtherProceduresPage'
+import LocationPage from '../features/location/LocationPage'
 
 export default function AppRouter() {
   return (
@@ -52,6 +53,7 @@ export default function AppRouter() {
           <Route path="*" element={<Navigate to="/" replace />} />
           <Route path="servicios/otros-tramites" element={<OtherProceduresPage />} />
           <Route path="atencion-vecinal/reporta" element={<CitizenSupportPage section="reporta" />} />
+          <Route path="ubicacion" element={<LocationPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
