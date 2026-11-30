@@ -13,7 +13,7 @@ export default function WorkInProgressSection({
                 <div className="relative inline-flex items-center justify-center">
                     <div className="w-20 h-20 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center p-3">
                         <img
-                            src="/logo-huachipa.png"
+                            src="/logo-muni-huachipa.png"
                             alt="Municipalidad de Santa María de Huachipa"
                             className="w-full h-full object-contain"
                         />

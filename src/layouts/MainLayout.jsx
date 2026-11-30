@@ -13,7 +13,7 @@ export default function MainLayout() {
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 h-16 lg:h-20 flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3 shrink-0">
             <img
-              src="/logo muni huachipa.png"
+              src="./logo-muni-huachipa.png"
               alt="Municipalidad de Santa María de Huachipa"
               className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl object-contain shrink-0"
             />
@@ -94,7 +94,6 @@ export default function MainLayout() {
               Portal oficial de servicios municipales, emergencias, noticias y transparencia ciudadana.
             </p>
           </div>
-
           <div>
             <p className="font-semibold text-slate-900 mb-2.5 text-xs uppercase tracking-wider">
               Accesos directos

@@ -49,7 +49,7 @@ export default function LoginPage() {
                         <input
                             type="text"
                             required
-                            placeholder="correo@ejemplo.com o 71294859"
+                            placeholder="correo@ejemplo.com o 12345678"
                             value={identifier}
                             onChange={(e) => {
                                 setIdentifier(e.target.value)

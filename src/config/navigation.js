@@ -2,7 +2,7 @@ export const EMERGENCY_CONTACTS = [
   {
     id: 'serenazgo',
     label: 'Central de Monitoreo',
-    phone: '906609461',
+    phone: '906 609 461',
     telHref: 'tel:+51 906609461',
   },
   {
