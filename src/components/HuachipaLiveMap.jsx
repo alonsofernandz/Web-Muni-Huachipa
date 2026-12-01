@@ -144,7 +144,7 @@ export default function HuachipaLiveMap() {
                     </a>
                 </div>
             </div>
-            <div className="w-full h-[360px] sm:h-[420px] z-0">
+            <div className="w-full h-90 sm:h-105 z-0">
                 <MapContainer center={MUNI_COORDS} zoom={15} className="w-full h-full z-0">
                     <TileLayer
                         attribution="&copy; OpenStreetMap contributors"

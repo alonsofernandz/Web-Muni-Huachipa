@@ -79,7 +79,7 @@ export default function LocationPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Mapa interactivo */}
                 <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
-                    <div className="w-full h-[380px] sm:h-[460px] lg:h-[520px]">
+                    <div className="w-full h-95 sm:h-115 lg:h-130">
                         <iframe
                             key={current.id}
                             title={`Mapa de ${current.name}`}
