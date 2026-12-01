@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
@@ -15,8 +15,46 @@ import {
   MapPin,
   Navigation,
   Clock,
+  ChevronRight,
+  ChevronLeft,
 } from 'lucide-react'
 import { EMERGENCY_CONTACTS, QUICK_ACCESS_ITEMS } from '../../config/navigation'
+
+const HERO_SLIDES = [
+  {
+    id: 'servicios-vecinales',
+    badge: 'Portal Digital · Santa María de Huachipa',
+    title: 'Servicios municipales, emergencias y noticias al alcance del vecino.',
+    description:
+      'Gestiona tus trámites, consulta tributos, reporta incidencias en tu zona y accede a los teléfonos de emergencia desde una plataforma rápida y clara.',
+    primaryLabel: 'Explorar servicios',
+    primaryTo: '/servicios',
+    imageUrl: `${import.meta.env.BASE_URL}fondo-muni-huachipa1.jpg`,
+    imageAlt: 'Vista principal de Santa María de Huachipa',
+  },
+  {
+    id: 'consultas-pagos',
+    badge: 'Tributos en Línea · Acceso Vecinal',
+    title: 'Consulta y paga tus arbitrios e impuesto predial sin filas.',
+    description:
+      'Ingresa con tu cuenta verificada para revisar tu estado de cuenta tributario y realizar pagos de forma rápida y segura.',
+    primaryLabel: 'Ir a Consultas y Pagos',
+    primaryTo: '/servicios/consultas-pagos',
+    imageUrl: `${import.meta.env.BASE_URL}fondo-muni-huachipa1.jpg`,
+    imageAlt: 'Servicios tributarios en Santa María de Huachipa',
+  },
+  {
+    id: 'reporta-incidencias',
+    badge: 'Atención Vecinal · Seguimiento con Ticket',
+    title: 'Reporta incidencias de tu sector y recibe tu código de seguimiento.',
+    description:
+      'Comunica alertas de alumbrado público, limpieza, pistas o seguridad ciudadana y revisa el historial de reportes.',
+    primaryLabel: 'Reportar incidencia',
+    primaryTo: '/atencion-vecinal/reporta',
+    imageUrl: `${import.meta.env.BASE_URL}fondo-muni-huachipa1.jpg`,
+    imageAlt: 'Atención vecinal en Santa María de Huachipa',
+  },
+]
 
 const MUNI_QUERY = 'Municipalidad de Santa Maria de Huachipa, Lima'
 
@@ -56,9 +94,44 @@ const SAMPLE_NEWS = [
 
 export default function HomePage() {
   const [userCoords, setUserCoords] = useState(null)
-  const [locationNote, setLocationNote] = useState(
-    'Mostrando la sede municipal. Permite la ubicación para ver tu posición en el mapa.',
-  )
+  const [locationNote, setLocationNote] = useState('Mostrando la sede municipal. Permite la ubicación para ver tu posición en el mapa.',)
+
+  const [slideIndex, setSlideIndex] = useState(0)
+  const currentSlide = HERO_SLIDES[slideIndex]
+
+  const dragStartXRef = useRef(null)
+  const didDragRef = useRef(false)
+  const handlePointerDown = (e) => {
+    if (e.target.closest('button, a')) return
+    dragStartXRef.current = e.clientX
+    didDragRef.current = false
+  }
+  const handlePointerMove = (e) => {
+    if (dragStartXRef.current === null) return
+    if (Math.abs(e.clientX - dragStartXRef.current) > 12) {
+      didDragRef.current = true
+    }
+  }
+  const handlePointerUp = (e) => {
+    if (dragStartXRef.current === null) return
+    const deltaX = e.clientX - dragStartXRef.current
+    dragStartXRef.current = null
+    if (Math.abs(deltaX) > 50) {
+      if (deltaX < 0) {
+        handleNextSlide()
+      } else {
+        handlePrevSlide()
+      }
+    }
+  }
+
+  const handlePrevSlide = () => {
+    setSlideIndex((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1))
+  }
+
+  const handleNextSlide = () => {
+    setSlideIndex((prev) => (prev === HERO_SLIDES.length - 1 ? 0 : prev + 1))
+  }
 
   useEffect(() => {
     if (!('geolocation' in navigator)) {
@@ -109,32 +182,66 @@ export default function HomePage() {
 
   return (
     <div className="w-full text-left">
-      {/* Hero a ancho completo */}
-      <section className="w-full bg-white border-b border-slate-200/80">
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-16 py-12 sm:py-16 lg:py-24 xl:py-28">
-          <div className="max-w-4xl space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-emerald-800 text-xs sm:text-sm font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-600" />
-              Portal Digital · Santa María de Huachipa
+      {/* Hero con carrusel a ancho completo y fondo de imagen */}
+      <section className="relative w-full overflow-hidden bg-slate-900 text-white border-b border-slate-200/80 min-h-[490px] sm:min-h-[480px] lg:h-[520px] flex items-center">
+        {/* Imagen de fondo ocupando todo el carrusel */}
+        <img
+          src={currentSlide.imageUrl}
+          alt={currentSlide.imageAlt}
+          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+        />
+
+        {/* Capa oscura para garantizar contraste en textos y botones */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-950/35 pointer-events-none"
+        />
+
+        {/* Flecha izquierda (<) en el centro lateral */}
+        <button
+          type="button"
+          onClick={handlePrevSlide}
+          aria-label="Diapositiva anterior"
+          className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-sm transition-colors absolute left-2 sm:left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
+        </button>
+
+        {/* Flecha derecha (>) en el centro lateral */}
+        <button
+          type="button"
+          onClick={handleNextSlide}
+          aria-label="Siguiente diapositiva"
+          className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-sm transition-colors absolute right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
+        </button>
+
+        {/* Contenido centrado y alineado sin chocar con las flechas */}
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-12 sm:px-16 lg:px-24 py-10 sm:py-14 lg:py-16">
+          <div className="max-w-3xl mx-auto lg:mx-0 space-y-4 sm:space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-200 text-xs sm:text-sm font-medium backdrop-blur-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              {currentSlide.badge}
             </div>
 
-            <h1 className="font-extrabold text-slate-900">
-              Servicios municipales, emergencias y noticias al alcance del vecino.
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              {currentSlide.title}
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-xl text-slate-600 leading-relaxed max-w-3xl">
-              Gestiona tus trámites, consulta tributos, reporta incidencias en tu zona y accede a
-              los teléfonos de emergencia desde una plataforma rápida y clara.
+            <p className="text-xs sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-2xl">
+              {currentSlide.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
-                to="/servicios"
-                className="inline-flex items-center gap-2 bg-emerald-700 text-white font-semibold text-sm lg:text-base px-5 lg:px-6 py-3 lg:py-3.5 rounded-xl hover:bg-emerald-800 transition-colors shadow-xs"
+                to={currentSlide.primaryTo}
+                className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs sm:text-sm lg:text-base px-4 sm:px-5 lg:px-6 py-2.5 sm:py-3 lg:py-3.5 rounded-xl transition-colors shadow-xs"
               >
-                Explorar servicios
+                {currentSlide.primaryLabel}
                 <ArrowRight className="w-4 h-4" />
               </Link>
+
               <button
                 type="button"
                 onClick={() => {
@@ -142,12 +249,27 @@ export default function HomePage() {
                     .getElementById('numeros-emergencia')
                     ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }}
-                className="inline-flex items-center gap-2 bg-slate-100 text-slate-900 font-semibold text-sm lg:text-base px-5 lg:px-6 py-3 lg:py-3.5 rounded-xl hover:bg-slate-200/80 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 bg-white/95 hover:bg-white text-slate-900 font-semibold text-xs sm:text-sm lg:text-base px-4 sm:px-5 lg:px-6 py-2.5 sm:py-3 lg:py-3.5 rounded-xl transition-colors cursor-pointer"
               >
                 <PhoneCall className="w-4 h-4 text-rose-600" />
                 Números de emergencia
               </button>
             </div>
+          </div>
+          {/* Indicadores centrados en la parte inferior */}
+          <div className="mt-7 sm:mt-8 flex items-center justify-center gap-2">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setSlideIndex(idx)}
+                aria-label={`Ir a diapositiva ${idx + 1}`}
+                className={`h-2.5 rounded-full transition-all cursor-pointer ${idx === slideIndex
+                  ? 'w-7 bg-emerald-400'
+                  : 'w-2.5 bg-white/45 hover:bg-white/75'
+                  }`}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -312,7 +434,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
           {/* Mapa principal del lado izquierdo */}
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 overflow-hidden min-h-[320px] sm:min-h-[380px]">
+          <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 overflow-hidden min-h-80 sm:min-h-95">
             <iframe
               key="huachipa-main-map"
               title="Ubicación en tiempo real y Municipalidad de Santa María de Huachipa"
