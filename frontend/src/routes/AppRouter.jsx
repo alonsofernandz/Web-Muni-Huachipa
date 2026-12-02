@@ -12,10 +12,13 @@ import LoginPage from '../features/auth/LoginPage'
 import RegisterPage from '../features/auth/RegisterPage'
 import OtherProceduresPage from '../features/services/OtherProceduresPage'
 import LocationPage from '../features/location/LocationPage'
+import ConsultaDocumentoPage from '../features/consultas/ConsultaDocumentoPage'
+import ScrollToTop from '../components/ScrollToTop'
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<MainLayout />}>
           <Route index element={<HomePage />} />
@@ -54,6 +57,7 @@ export default function AppRouter() {
           <Route path="servicios/otros-tramites" element={<OtherProceduresPage />} />
           <Route path="atencion-vecinal/reporta" element={<CitizenSupportPage section="reporta" />} />
           <Route path="ubicacion" element={<LocationPage />} />
+          <Route path="/servicios/consulta-dni-ruc" element={<ConsultaDocumentoPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
