@@ -15,7 +15,7 @@ export default function MainLayout() {
             <img
               src="./logo-muni-huachipa.png"
               alt="Municipalidad de Santa María de Huachipa"
-              className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl object-contain shrink-0"
+              className="w-10 h-10 lg:w-15 lg:h-15 rounded-xl object-contain shrink-0"
             />
             <div className="leading-tight text-left">
               <p className="font-bold text-slate-900 text-sm sm:text-base lg:text-lg tracking-tight">

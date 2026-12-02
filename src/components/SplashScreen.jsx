@@ -37,7 +37,7 @@ export default function SplashScreen({ onFinish }) {
                     <img
                         src={`${import.meta.env.BASE_URL}logo-muni-huachipa.png`}
                         alt="Municipalidad de Santa María de Huachipa"
-                        className="w-28 h-28 sm:w-32 sm:h-32 object-contain"
+                        className="w-42 h-42 sm:w-45 sm:h-45 object-contain"
                     />
                 </div>
                 {/* Barra de carga horizontal con bordes redondeados */}
