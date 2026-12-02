@@ -31,7 +31,7 @@ export default function SplashScreen({ onFinish }) {
             className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6 select-none transition-opacity duration-300 ${fadeOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
                 }`}
         >
-            <div className="w-full max-w-[240px] sm:max-w-[270px] flex flex-col items-center">
+            <div className="w-full max-w-60 sm:max-w-67.5 flex flex-col items-center">
                 {/* Logo central de la Municipalidad */}
                 <div className="mb-7 flex items-center justify-center">
                     <img

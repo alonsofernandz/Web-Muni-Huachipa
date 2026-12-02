@@ -183,7 +183,8 @@ export default function HomePage() {
   return (
     <div className="w-full text-left">
       {/* Hero con carrusel a ancho completo y fondo de imagen */}
-      <section className="relative w-full overflow-hidden bg-slate-900 text-white border-b border-slate-200/80 min-h-[490px] sm:min-h-[480px] lg:h-[520px] flex items-center">
+      <section className="relative w-full overflow-hidden bg-slate-900
+       text-white border-b border-slate-200/80 min-h-122.5 sm:min-h-120 lg:h-130 flex items-center">
         {/* Imagen de fondo ocupando todo el carrusel */}
         <img
           src={currentSlide.imageUrl}
@@ -194,7 +195,7 @@ export default function HomePage() {
         {/* Capa oscura para garantizar contraste en textos y botones */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-950/35 pointer-events-none"
+          className="absolute inset-0 bg-linear-to-r from-slate-950/85 via-slate-950/60 to-slate-950/35 pointer-events-none"
         />
 
         {/* Flecha izquierda (<) en el centro lateral */}
