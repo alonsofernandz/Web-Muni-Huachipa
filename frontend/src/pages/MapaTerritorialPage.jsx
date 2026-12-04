@@ -163,19 +163,10 @@ export default function MapaTerritorialPage() {
                         </p>
                     </div>
                 </div>
-
-                <a
-                    href="https://visor.geoperu.gob.pe/?lat=-12.0085&lng=-76.9250&zoom=15"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 sm:mt-0 inline-flex items-center gap-1.5 text-xs bg-red-600 hover:bg-red-500 text-white px-3.5 py-2 rounded-lg font-semibold shadow-sm transition"
-                >
-                    Abrir en GeoPerú Nacional ↗
-                </a>
             </div>
 
             {/* Cuerpo del Visor */}
-            <div className="flex flex-col md:flex-row h-[76vh] min-h-[620px]">
+            <div className="flex flex-col md:flex-row h-[76vh] min-h-155">
                 {/* Panel lateral */}
                 <aside className="w-full md:w-80 bg-slate-50 p-4 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between overflow-y-auto">
                     <div className="space-y-5">
