@@ -13,6 +13,15 @@ const INTERNAL_PROCEDURES = [
             'Verifica nombres completos o razón social al instante mediante validación oficial antes de iniciar tus trámites.',
         to: '/servicios/consulta-dni-ruc',
     },
+    {
+        id: 'mapa-territorial',
+        entity: 'PCM / GeoPerú',
+        tag: 'Visor georreferenciado',
+        title: 'Visor Territorial de Huachipa',
+        description:
+            'Consulta cartografía oficial, zonas de influencia, infraestructura pública y servicios georreferenciados del centro poblado.',
+        to: '/servicios/mapa-territorial',
+    },
 ]
 export default function OtherProceduresPage() {
     const [search, setSearch] = useState('')
